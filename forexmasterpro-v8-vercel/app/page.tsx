@@ -8,7 +8,8 @@ export default function Home() {
       <p className="tag">ForexMasterProFX</p>
       <h1>One Strategy. One Trade a Day. No Signals. No Hype.</h1>
       <p>Know your edge before you trade. Free forex education, a personal trading journal, and a Premium community that helps you put it into practice.</p>
-      <p><Link className="btn" href="/journal">Get your free trading journal</Link>{' '}<Link className="btn ghost" href="/academy">Start learning for free</Link></p>
+      <p><Link className="btn" href="/journal">Get your free trading journal</Link>{' '}
+      <Link className="btn ghost" href="/academy">Start learning for free</Link></p>
     </section>
     <section className="card">
       <h2>Don&apos;t Trade Alone. Trade With a Purpose.</h2>
