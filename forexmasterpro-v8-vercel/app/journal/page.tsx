@@ -17,6 +17,8 @@ export default function Journal() {
   const [trades, setTrades] = useState<Trade[]>([]);
   const [form, setForm] = useState<Partial<Trade>>(emptyTrade());
   const [file, setFile] = useState<File | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [authing, setAuthing] = useState(false);
 
   useEffect(() => { supabase.auth.getSession().then(({ data }) => setUser(data.session?.user ?? null)); }, []);
 
@@ -27,7 +29,9 @@ export default function Journal() {
   useEffect(() => { if (user) load(user.id); }, [user]);
 
   const auth = async () => {
-    setMsg('');
+    if (authing) return;
+    setAuthing(true); setMsg('Please wait…');
+    try {
     if (mode === 'signup') {
       const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { first_name: firstName } } });
       if (error) return setMsg(error.message);
@@ -37,10 +41,13 @@ export default function Journal() {
       if (error) return setMsg(error.message);
       setUser(data.user);
     }
+    } finally { setAuthing(false); }
   };
 
   const saveTrade = async () => {
-    if (!user) return;
+    if (!user || saving) return;
+    setSaving(true); setMsg('Saving…');
+    try {
     let screenshot_path: string | null = null;
     if (file) {
       const path = `${user.id}/${Date.now()}-${file.name}`;
@@ -52,6 +59,7 @@ export default function Journal() {
     const { error } = await supabase.from('trades').insert(payload);
     if (error) return setMsg('Could not save trade: ' + error.message);
     setMsg('Trade saved.'); setForm(emptyTrade()); setFile(null); load(user.id);
+    } finally { setSaving(false); }
   };
 
   const download = () => {
@@ -70,7 +78,7 @@ export default function Journal() {
       {mode === 'signup' && <><label>First name</label><input value={firstName} onChange={e => setFirstName(e.target.value)} required /></>}
       <label>Email</label><input type="email" value={email} onChange={e => setEmail(e.target.value)} required />
       <label>Password (minimum 8 characters)</label><input type="password" value={password} onChange={e => setPassword(e.target.value)} required minLength={8} />
-      <button className="btn" type="submit">{mode === 'signup' ? 'Create free account' : 'Sign in'}</button>
+      <button className="btn" type="submit" disabled={authing}>{authing ? 'Please wait…' : mode === 'signup' ? 'Create free account' : 'Sign in'}</button>
     </form>
     <p><button className="btn secondary" onClick={() => setMode(mode === 'signup' ? 'signin' : 'signup')}>{mode === 'signup' ? 'I already have an account — sign in' : 'Create a free account'}</button></p>
     {msg && <p>{msg}</p>}
@@ -93,7 +101,7 @@ export default function Journal() {
       <label>Emotional state (optional)</label><input value={form.emotion || ''} onChange={e => setForm({ ...form, emotion: e.target.value })} placeholder="Calm, impatient, nervous…" />
       <label>Notes</label><textarea value={form.notes || ''} onChange={e => setForm({ ...form, notes: e.target.value })} />
       <label>Chart screenshot (optional — crop out balance, account number and name first)</label><input type="file" accept="image/*" onChange={e => setFile(e.target.files?.[0] || null)} />
-      <button className="btn" type="submit">Save trade</button>
+      <button className="btn" type="submit" disabled={saving}>{saving ? 'Saving…' : 'Save trade'}</button>
     </form>
     {msg && <p>{msg}</p>}
     <h2>Your trades</h2>
