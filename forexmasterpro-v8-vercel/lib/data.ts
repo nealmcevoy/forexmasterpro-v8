@@ -18,7 +18,7 @@ export const PRICING_TIERS = [
 export type BacktestMonth = { month: string; wins: number; losses: number; note?: string };
 export const BACKTEST_MONTHS: BacktestMonth[] = [
   { month: 'January', wins: 9, losses: 8 },
-  { month: 'February', wins: 5, losses: 14, note: 'Corrected by owner 1 Dec 2026: 5W/14L, -4R (was recorded as 2W/14L).' },
+  { month: 'February', wins: 5, losses: 14, note: 'Corrected 1 Dec 2026.' },
   { month: 'March', wins: 6, losses: 12 },
   { month: 'April', wins: 11, losses: 10 },
   { month: 'May', wins: 8, losses: 9 },
@@ -60,9 +60,9 @@ export const LESSONS = [
   ]},
   { stage: 3, title: 'Master the Sydney Breakout', lessons: [
     { n: 11, title: 'Marking the Sydney range', body: 'Mark the high and low of the Sydney session. That range is the whole setup.' },
-    { n: 12, title: 'The confirmed 5-minute close', body: 'Wait for a confirmed five-minute candle close outside the range. No close, no trade.' },
+    { n: 12, title: 'The confirmed 5-minute close', body: 'Wait for a five-minute candle to close outside the range with a body break — the candle body, not just a wick, must close beyond the high or low. Once it has, take the trade. No close, no trade.' },
     { n: 13, title: 'Entry, stop and target', body: 'Enter on the breakout, stop at the most recent defined swing back inside the range, target 1:2 risk-to-reward.' },
-    { n: 14, title: 'No-trade days', body: 'No break, no trade. Some of the best trading days are the ones where you do nothing.' },
+    { n: 14, title: 'No-trade days', body: 'No break, no trade. If the range hasn\'t broken by 12:00 UK time, it\'s a no-trade day. Some of the best trading days are the ones where you do nothing.' },
     { n: 15, title: 'False breakouts', body: 'False breakouts happen. That is why the stop exists, and why one trade a day is the rule.' },
   ]},
   { stage: 4, title: 'Becoming a Consistent Trader', lessons: [
