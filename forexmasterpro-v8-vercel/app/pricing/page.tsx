@@ -6,7 +6,7 @@ export default function Pricing() {
     <p><strong>Don&apos;t Trade Alone. Trade With a Purpose.</strong></p>
     <div className="card"><h2>Free — £0 forever</h2><ul><li>20 educational lessons</li><li>Complete Sydney breakout strategy</li><li>Historical backtesting results</li><li>Personal cloud trading journal</li><li>Risk and position calculators</li><li>TradingView charts, session clocks, glossary</li><li><strong>No private community access</strong></li></ul></div>
     <div className="card" style={{marginTop:16}}><h2>Founding Premium — £9.99/month</h2>
-      <p>First 100 paying members, locked in while continuously subscribed. Everything in Free, plus: exclusive private Discord, founder&apos;s daily trading diary, daily trade breakdowns, winning and losing trade reviews, community discussions, accountability group, member Q&amp;A, Founding member status.</p>
+      <p>First 100 paying members, locked in while continuously subscribed. Everything in Free, plus: exclusive private Discord, founder&apos;s daily trading diary, daily trade breakdowns, winning and losing trade reviews, community discussions, accountability group, member Q&amp;A, new and updated strategies first, Founding member status. Trading is lonely on your own — for less than a couple of coffees a month, you&apos;re not on your own anymore.</p>
       <p><Link className="btn" href={STRIPE_CHECKOUT_URL}>Become a Founding Member — £9.99/month</Link></p>
       <p className="small muted">No long-term contract, cancel anytime. Cancelled or expired subscriptions lose private community access.</p></div>
     <h2 style={{marginTop:24}}>Pricing as we grow</h2>
