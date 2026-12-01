@@ -6,7 +6,7 @@ export default function Strategy() {
       <li><strong>Pair:</strong> EUR/USD as the primary instrument.</li>
       <li><strong>Range:</strong> Identify the Sydney session high and low.</li>
       <li><strong>Confirmation:</strong> Wait for a confirmed five-minute candle close outside the range.</li>
-      <li><strong>Stop loss:</strong> Use the relevant market swing to determine stop-loss placement.</li>
+            <li><strong>Stop loss:</strong> When price breaks above or below the Sydney range, the stop loss is the most recent defined swing back inside the range.</li>
       <li><strong>Target:</strong> 1:2 risk-to-reward.</li>
       <li><strong>Frequency:</strong> Maximum one trade per day.</li>
       <li><strong>Discipline:</strong> Avoid emotional entries, revenge trading and overtrading.</li>
