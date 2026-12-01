@@ -54,14 +54,14 @@ export const LESSONS = [
   { stage: 2, title: 'Risk and Discipline', lessons: [
     { n: 6, title: 'Risk first, size second', body: 'Decide the risk first, then work out the size. Never the other way round.' },
     { n: 7, title: 'Position sizing', body: 'Risk a fixed small percentage per trade. One bad day should never wipe out a week of good ones.' },
-    { n: 8, title: 'Stop losses', body: 'A stop loss is decided before you enter, from the market swing — not from how much you feel like losing.' },
+    { n: 8, title: 'Stop losses', body: 'A stop loss is decided before you enter: when price breaks above or below the Sydney range, the stop is the most recent defined swing back inside the range — not from how much you feel like losing.' },
     { n: 9, title: 'Risk of ruin', body: 'Lose too much per trade and a normal losing streak ends the account. Small risk is what keeps you in the game.' },
     { n: 10, title: 'Journaling', body: 'A journal stops you lying to yourself. Log every trade: pair, setup, risk, what the rules said, and the result — win or lose.' },
   ]},
   { stage: 3, title: 'Master the Sydney Breakout', lessons: [
     { n: 11, title: 'Marking the Sydney range', body: 'Mark the high and low of the Sydney session. That range is the whole setup.' },
     { n: 12, title: 'The confirmed 5-minute close', body: 'Wait for a confirmed five-minute candle close outside the range. No close, no trade.' },
-    { n: 13, title: 'Entry, stop and target', body: 'Enter on the breakout, stop at the relevant market swing, target 1:2 risk-to-reward.' },
+    { n: 13, title: 'Entry, stop and target', body: 'Enter on the breakout, stop at the most recent defined swing back inside the range, target 1:2 risk-to-reward.' },
     { n: 14, title: 'No-trade days', body: 'No break, no trade. Some of the best trading days are the ones where you do nothing.' },
     { n: 15, title: 'False breakouts', body: 'False breakouts happen. That is why the stop exists, and why one trade a day is the rule.' },
   ]},
