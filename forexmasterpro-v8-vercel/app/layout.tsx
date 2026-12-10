@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import './globals.css';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
@@ -5,6 +6,7 @@ import type { ReactNode } from 'react';
 export const metadata = {
   title: 'ForexMasterProFX — Know Your Edge Before You Trade',
   description: 'One strategy. One trade a day. No signals. No hype. Free forex education, a personal trading journal, and a Premium trader development community.',
+  icons: { icon: '/favicon.png' },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -13,7 +15,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <header className="site">
           <div className="nav">
-            <Link className="brand" href="/">ForexMasterPro<span>FX</span></Link>
+            <Link className="brand" href="/"><Image className="brand-logo" src="/logo.png" alt="ForexMasterPro logo" width={38} height={38} />ForexMasterPro<span>FX</span></Link>
             <nav>
               <Link href="/academy">Academy</Link>
               <Link href="/strategy">Strategy</Link>
