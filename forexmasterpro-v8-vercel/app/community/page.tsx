@@ -1,8 +1,10 @@
 import Link from 'next/link';
+import { Users } from 'lucide-react';
+import SectionHeader from '@/components/SectionHeader';
 import { STRIPE_CHECKOUT_URL } from '@/lib/data';
 export default function Community() {
   return (<>
-    <h1>Community</h1>
+    <SectionHeader icon={Users} eyebrow="Premium members only" title="Community" />
     <h2>Don&apos;t Trade Alone. Trade With a Purpose.</h2>
     <p>Trading is lonely. It&apos;s you, alone with the charts, second-guessing every decision — celebrating a win with nobody, and sitting with a loss on your own, wondering whether to chase it back.</p>
     <p>It doesn&apos;t have to be that way. In this community you trade the same plan, with the same rules, alongside people who get it. That&apos;s what gives you clarity when the market gets noisy — and accountability when motivation dips. You show up, you log the trade, and someone notices.</p>
