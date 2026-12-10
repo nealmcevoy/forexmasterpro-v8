@@ -1,5 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { NotebookPen } from 'lucide-react';
+import SectionHeader from '@/components/SectionHeader';
 import { supabase, supabaseConfigured } from '@/lib/supabase';
 import type { Trade } from '@/lib/data';
 
@@ -69,10 +71,10 @@ export default function Journal() {
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-trades.csv'; a.click();
   };
 
-  if (!supabaseConfigured) return (<><h1>Your Free Trading Journal</h1><div className="warn">Supabase is not configured yet. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in Vercel (see README) — the journal needs them to save trades. No data is stored locally as a substitute.</div></>);
+  if (!supabaseConfigured) return (<><SectionHeader icon={NotebookPen} eyebrow="Free, forever" title="Your Free Trading Journal" /><div className="warn">Supabase is not configured yet. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in Vercel (see README) — the journal needs them to save trades. No data is stored locally as a substitute.</div></>);
 
   if (!user) return (<>
-    <h1>Your Free Trading Journal</h1>
+    <SectionHeader icon={NotebookPen} eyebrow="Free, forever" title="Your Free Trading Journal" />
     <p>Get your free daily journal — keep on top of your trades and prove your success. Where should we send your journal? Create a free account below.</p>
     <form onSubmit={e => { e.preventDefault(); auth(); }}>
       {mode === 'signup' && <><label>First name</label><input value={firstName} onChange={e => setFirstName(e.target.value)} required /></>}
@@ -86,7 +88,7 @@ export default function Journal() {
 
   const totalR = trades.reduce((s, t) => s + (t.result_r || 0), 0);
   return (<>
-    <h1>Your Free Trading Journal</h1>
+    <SectionHeader icon={NotebookPen} eyebrow="Free, forever" title="Your Free Trading Journal" />
     <p>Signed in as {user.email} — <button className="btn secondary" onClick={async () => { await supabase.auth.signOut(); setUser(null); }}>Sign out</button></p>
     <p><strong>{trades.length} trades · {totalR > 0 ? '+' : ''}{totalR.toFixed(2)}R total</strong></p>
     <form onSubmit={e => { e.preventDefault(); saveTrade(); }}>
