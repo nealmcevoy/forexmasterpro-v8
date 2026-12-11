@@ -19,8 +19,9 @@ export default function Home() {
     <section className="card member-card">
       <span className="card-icon" aria-hidden="true"><Users size={24} strokeWidth={2} /></span>
       <h2>Don&apos;t Trade Alone. Trade With a Purpose.</h2>
-      <p>Everything you need to develop as a trader. Nothing you don&apos;t.</p>
-      <p><strong>Learn. Practise. Track. Improve.</strong></p>
+      <p>The tools and the strategy are completely free, always. But if you want help — and a community around you — I&apos;ve created one.</p>
+      <p>For the price of a couple of cups of coffee a month, we&apos;ll keep you on the straight and narrow and help you achieve your goals. Having the tools for free is great, but having the community is priceless.</p>
+      <p>At the end of the day, that&apos;s entirely up to you.</p>
       <p><Link className="btn" href={STRIPE_CHECKOUT_URL}>Become a Founding Member — £9.99/month</Link></p>
       <p className="small muted">First 100 paying members only. Locked in while continuously subscribed.</p>
     </section>
