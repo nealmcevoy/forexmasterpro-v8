@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { GraduationCap, Crosshair, BarChart3, NotebookPen, Users } from 'lucide-react';
 import { STRIPE_CHECKOUT_URL, backtestTotals } from '@/lib/data';
 import HeroChart from '@/components/HeroChart';
@@ -6,19 +7,16 @@ import HeroChart from '@/components/HeroChart';
 export default function Home() {
   const t = backtestTotals();
   return (<>
-    <section className="hero">
-      <div className="hero-grid">
-        <div>
-          <p className="tag">ForexMasterProFX</p>
-          <h1>One Strategy. One Trade a Day. No Signals. No Hype.</h1>
-          <p>Know your edge before you trade. Free forex education, a personal trading journal, and a Premium community that helps you put it into practice.</p>
-          <p><Link className="btn" href="/journal">Get your free trading journal</Link>{' '}
-          <Link className="btn ghost" href="/academy">Start learning for free</Link></p>
-        </div>
-        <HeroChart />
-      </div>
+    <section className="hero hero-center">
+      <Image className="hero-logo" src="/logo.png" alt="ForexMasterPro — bull and bear logo" width={168} height={168} />
+      <p className="tag">ForexMasterProFX</p>
+      <h1>One Strategy. One Trade a Day. No Signals. No Hype.</h1>
+      <p>Know your edge before you trade. Free forex education, a personal trading journal, and a Premium community that helps you put it into practice.</p>
+      <p><Link className="btn" href="/journal">Get your free trading journal</Link>{' '}
+      <Link className="btn secondary" href="/academy">Start learning for free</Link></p>
+      <HeroChart />
     </section>
-    <section className="card">
+    <section className="card member-card">
       <span className="card-icon" aria-hidden="true"><Users size={24} strokeWidth={2} /></span>
       <h2>Don&apos;t Trade Alone. Trade With a Purpose.</h2>
       <p>Everything you need to develop as a trader. Nothing you don&apos;t.</p>

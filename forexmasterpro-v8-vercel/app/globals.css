@@ -21,7 +21,7 @@ main{max-width:1080px;margin:0 auto;padding:24px 16px 64px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
 .card h3{margin-top:0}
 .muted{color:var(--muted)} .small{font-size:13px}
-.tag{display:inline-block;background:#fdf3cd;color:#6b5200;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.tag{display:inline-block;background:var(--gold);color:#1a1400;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
 .warn{background:#fff4d6;border:1px solid #e8c96a;border-radius:10px;padding:12px 16px;font-size:14px;margin:24px 0}
 table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
 th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
@@ -45,6 +45,15 @@ footer.site{max-width:1080px;margin:0 auto;padding:24px 16px;color:var(--muted);
 .card-icon{width:46px;height:46px;border-radius:12px;background:var(--navy);color:var(--gold2);display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px}
 .stat-icon{width:40px;height:40px;border-radius:10px;background:#fdf3cd;color:#6b5200;display:inline-flex;align-items:center;justify-content:center;margin-bottom:8px}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center}
+.hero-center{text-align:center}
+.hero-center p{margin-left:auto;margin-right:auto}
+.hero-logo{width:168px;height:168px;border-radius:50%;object-fit:cover;border:4px solid var(--gold);background:var(--navy);margin:0 auto 16px;display:block}
+.hero-center .hero-visual{margin-top:24px}
+.member-card{background:var(--navy);color:#fff;border-color:var(--navy)}
+.member-card h2{color:#fff}
+.member-card p{color:#dbe4f0}
+.member-card .muted{color:#9fb0c8}
+.member-card .card-icon{background:var(--gold);color:#1a1400}
 .hero-visual svg{width:100%;height:auto;display:block;border-radius:12px}
 .rule-list{list-style:none;margin:0;padding:0}
 .rule-list li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}
