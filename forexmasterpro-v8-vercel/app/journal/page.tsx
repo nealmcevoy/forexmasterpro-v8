@@ -75,7 +75,7 @@ export default function Journal() {
 
   if (!user) return (<>
     <SectionHeader icon={NotebookPen} eyebrow="Free, forever" title="Your Free Trading Journal" />
-    <p>Get your free daily journal — keep on top of your trades and prove your success. Where should we send your journal? Create a free account below.</p>
+    <p>Get your free daily journal — keep on top of your trades and prove your success. To access your free trading journal, create a free account below.</p>
     <form onSubmit={e => { e.preventDefault(); auth(); }}>
       {mode === 'signup' && <><label>First name</label><input value={firstName} onChange={e => setFirstName(e.target.value)} required /></>}
       <label>Email</label><input type="email" value={email} onChange={e => setEmail(e.target.value)} required />
