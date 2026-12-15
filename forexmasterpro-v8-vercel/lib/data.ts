@@ -54,7 +54,7 @@ export const LESSONS = [
   { stage: 2, title: 'Risk and Discipline', lessons: [
     { n: 6, title: 'Risk first, size second', body: 'Decide the risk first, then work out the size. Never the other way round.' },
     { n: 7, title: 'Position sizing', body: 'Risk a fixed small percentage per trade. One bad day should never wipe out a week of good ones.' },
-    { n: 8, title: 'Stop losses', body: 'A stop loss is decided before you enter: when price breaks above or below the Sydney range, the stop is the most recent defined swing back inside the range — not from how much you feel like losing.' },
+    { n: 8, title: 'Stop losses', body: 'A stop loss is decided before you enter: when price breaks above or below the Sydney range, the stop is the most recent defined swing back inside the range — not how much you feel like losing.' },
     { n: 9, title: 'Risk of ruin', body: 'Lose too much per trade and a normal losing streak ends the account. Small risk is what keeps you in the game.' },
     { n: 10, title: 'Journaling', body: 'A journal stops you lying to yourself. Log every trade: pair, setup, risk, what the rules said, and the result — win or lose.' },
   ]},
@@ -74,14 +74,15 @@ export const LESSONS = [
   ]},
 ];
 
-export const PARTNERS = [
-  { name: 'FTMO', url: 'https://join.ftmo.com/GhSWqhydbtoNKWWkqgHr', kind: 'Prop firm' },
-  { name: 'Blue Guardian', url: 'https://blueguardian.com/?afmc=1us0', kind: 'Prop firm' },
-  { name: 'The 5%ers', url: 'https://www.the5ers.com/?afmc=16k5', kind: 'Prop firm' },
-  { name: 'TradingView', url: 'https://www.tradingview.com/?aff_id=138217', kind: 'Charting' },
-  { name: 'IC Markets', url: '', kind: 'Broker — affiliate link coming soon' },
-  { name: 'Vantage', url: '', kind: 'Broker — affiliate link coming soon' },
-];
+// Partner/affiliate data lives in lib/affiliates.ts (single source of truth).
+// This legacy export is derived from it so older imports keep working.
+import { PARTNERS as AFFILIATE_PARTNERS } from './affiliates';
+
+export const PARTNERS = AFFILIATE_PARTNERS.filter((p) => p.active).map((p) => ({
+  name: p.name,
+  url: p.affiliateUrl ?? '',
+  kind: p.affiliateUrl ? p.category : `${p.category} — educational listing, no affiliate link`,
+}));
 
 export type Trade = {
   id: string; pair: string; direction: 'Long' | 'Short'; date: string;
