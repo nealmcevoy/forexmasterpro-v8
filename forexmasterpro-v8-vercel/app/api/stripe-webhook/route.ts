@@ -1,19 +1,25 @@
-import { NextResponse } from 'next/server';
+import {
+  handleStripeWebhook,
+  handleStripeWebhookMethodNotAllowed,
+} from '@/lib/membership-server';
 
-// Stripe webhook — NOT LIVE YET.
-// To activate:
-// 1. In Stripe Dashboard → Developers → Webhooks, add an endpoint for this
-//    deployment's /api/stripe-webhook URL, listening to
-//    checkout.session.completed, customer.subscription.updated and
-//    customer.subscription.deleted.
-// 2. Set STRIPE_WEBHOOK_SECRET in Vercel env vars (never commit it).
-// 3. Implement signature verification with the `stripe` package and write
-//    the membership to Supabase `memberships` (see supabase/migrations).
-// Until then, Premium is activated manually by the owner after checking
-// Stripe — do NOT claim webhook automation is live.
-export async function POST() {
-  return NextResponse.json(
-    { ok: false, error: 'Stripe webhook not configured yet. See README.md.' },
-    { status: 501 },
-  );
+// Older Stripe webhook path, kept working for backward compatibility: it
+// delegates to exactly the same handler as the canonical
+// /api/stripe/webhook endpoint. Register only ONE of the two URLs in
+// Stripe (prefer /api/stripe/webhook); if both were ever registered, the
+// stripe_events idempotency table makes the second delivery a no-op.
+// Until STRIPE_WEBHOOK_SECRET and SUPABASE_SERVICE_ROLE_KEY are set in the
+// deployment env vars, the handler answers 501 and Premium membership is
+// activated manually by the owner — automation is NOT live yet.
+// All logic lives in lib/membership-server.ts.
+
+export const runtime = 'nodejs'; // node:crypto signature verification
+export const dynamic = 'force-dynamic';
+
+export async function POST(request: Request): Promise<Response> {
+  return handleStripeWebhook(request);
+}
+
+export async function GET(): Promise<Response> {
+  return handleStripeWebhookMethodNotAllowed();
 }
