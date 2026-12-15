@@ -31,6 +31,7 @@ import {
   partnerUrl,
 } from '@/lib/affiliates';
 import { RISK_WARNING } from '@/lib/data';
+import { trackEvent } from '@/lib/analytics';
 
 const STORAGE_KEY = 'fmp-roadmap-v1';
 
@@ -263,6 +264,18 @@ export default function RoadmapClient({
   const percent = Math.round((doneCount / STEP_IDS.length) * 100);
   const tradingView = getPartner('tradingview');
 
+  // Analytics (consent-gated in lib/analytics): first personalisation
+  // answer counts as starting the roadmap, once per browser session.
+  const trackRoadmapStart = () => {
+    try {
+      if (sessionStorage.getItem('fmp-roadmap-start-tracked')) return;
+      sessionStorage.setItem('fmp-roadmap-start-tracked', '1');
+    } catch {
+      // Storage blocked: still fire; trackEvent no-ops without consent.
+    }
+    trackEvent('roadmap_start');
+  };
+
   const toggleStep = (id: string) =>
     setState((s) => ({
       ...s,
@@ -340,7 +353,10 @@ export default function RoadmapClient({
                 type="button"
                 className={`choice-btn${experience === option.value ? ' is-selected' : ''}`}
                 aria-pressed={experience === option.value}
-                onClick={() => setState((s) => ({ ...s, experience: option.value }))}
+                onClick={() => {
+                  trackRoadmapStart();
+                  setState((s) => ({ ...s, experience: option.value }));
+                }}
               >
                 <strong>{option.label}</strong>
                 <span>{option.blurb}</span>
@@ -355,7 +371,10 @@ export default function RoadmapClient({
                 type="button"
                 className={`choice-btn${route === option.value ? ' is-selected' : ''}`}
                 aria-pressed={route === option.value}
-                onClick={() => setState((s) => ({ ...s, route: option.value }))}
+                onClick={() => {
+                  trackRoadmapStart();
+                  setState((s) => ({ ...s, route: option.value }));
+                }}
               >
                 <strong>{option.label}</strong>
                 <span>{option.blurb}</span>
