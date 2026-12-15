@@ -7,6 +7,7 @@ import { RISK_WARNING } from '@/lib/data';
 import LessonBody from '@/components/academy/LessonBody';
 import { LessonSidebar, MarkCompleteButton } from '@/components/academy/LessonClient';
 import { DifficultyBadge } from '@/components/academy/AcademyClient';
+import CommunityInvite from '@/components/CommunityInvite';
 
 export function generateStaticParams() {
   return ALL_LESSONS.map((r) => ({ slug: r.lesson.slug }));
@@ -138,6 +139,8 @@ export default function LessonPage({ params }: { params: { slug: string } }) {
             </ul>
           </section>
         )}
+
+        <CommunityInvite line="Still have questions about this lesson?" />
 
         <p className="warn">{RISK_WARNING}</p>
       </article>
