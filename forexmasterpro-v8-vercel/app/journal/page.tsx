@@ -2,6 +2,8 @@
 import { useEffect, useState } from 'react';
 import { NotebookPen } from 'lucide-react';
 import SectionHeader from '@/components/SectionHeader';
+import CommunityInvite from '@/components/CommunityInvite';
+import NextStep from '@/components/NextStep';
 import { supabase, supabaseConfigured } from '@/lib/supabase';
 import type { Trade } from '@/lib/data';
 
@@ -111,5 +113,12 @@ export default function Journal() {
     {trades.length === 0 ? <p>No trades yet. Log your first trade above.</p> : <table><thead><tr><th>Date</th><th>Pair</th><th>Direction</th><th>Entry · Stop · Target</th><th>Result</th></tr></thead><tbody>
       {trades.map(t => <tr key={t.id}><td>{t.date}</td><td>{t.pair}</td><td>{t.direction}</td><td>{t.entry} · {t.stop} · {t.take_profit}</td><td>{t.result_r !== null ? (t.result_r > 0 ? '+' : '') + t.result_r + 'R' : '—'}</td></tr>)}
     </tbody></table>}
+    <CommunityInvite line="Struggling to spot patterns in your trading mistakes?" />
+    <NextStep
+      title="Keep the process going"
+      text="Log every trade — win, loss or no-trade day — and review it honestly. Then head back to the roadmap for your next development step."
+      href="/start-here"
+      cta="Back to your roadmap"
+    />
   </>);
 }
