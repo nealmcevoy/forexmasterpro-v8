@@ -98,8 +98,8 @@ export default function SiteNav() {
           </div>
         ))}
         <Link href="/journal">Journal</Link>
-        <Link href="/community">Community</Link>
-        <Link href="/hub">Dashboard</Link>
+        <Link href="/dashboard">Dashboard</Link>
+        <Link href="/hub">Premium Hub</Link>
         <Link href="/pricing" className="nav-premium">Go Premium</Link>
       </nav>
 
@@ -119,6 +119,7 @@ export default function SiteNav() {
           <Link href="/academy" onClick={closeAll}>Forex Academy</Link>
           <Link href="/strategy" onClick={closeAll}>Our Strategy</Link>
           <Link href="/journal" onClick={closeAll}>Trading Journal</Link>
+          <Link href="/dashboard" onClick={closeAll}>Your Dashboard</Link>
           <p className="nav-mobile-head">Learn</p>
           <Link href="/results" onClick={closeAll}>Results</Link>
           <Link href="/reviews" onClick={closeAll}>Trade Reviews</Link>
@@ -132,7 +133,7 @@ export default function SiteNav() {
           <Link href="/partners" onClick={closeAll}>Partners &amp; Offers</Link>
           <p className="nav-mobile-head">Community</p>
           <Link href="/community" onClick={closeAll}>Premium Community</Link>
-          <Link href="/hub" onClick={closeAll}>My Dashboard</Link>
+          <Link href="/hub" onClick={closeAll}>Premium Members&apos; Hub</Link>
           <Link href="/pricing" className="nav-mobile-premium" onClick={closeAll}>Go Premium — £9.99/month</Link>
         </nav>
       )}
