@@ -2,6 +2,7 @@
 
 import { useRef, type ReactNode } from 'react';
 import { markCalculatorUsed } from '@/lib/learning-store';
+import { trackEvent } from '@/lib/analytics';
 import { RISK_WARNING } from '@/lib/data';
 import {
   CURRENCY_SYMBOLS,
@@ -71,8 +72,30 @@ export function CalcShell({ children }: { children: ReactNode }) {
       markCalculatorUsed();
     }
   };
+  // Analytics (consent-gated in lib/analytics): first real input change
+  // counts as using the calculator, once per calculator per session.
+  // CalcShell gets no slug prop, so it is read from the page path
+  // (/calculators/<slug>).
+  const trackUse = () => {
+    try {
+      const calculator =
+        window.location.pathname.match(/\/calculators\/([^/]+)/)?.[1] ?? 'unknown';
+      const key = `fmp-calc-tracked-${calculator}`;
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, '1');
+      trackEvent('calculator_use', { calculator });
+    } catch {
+      // Storage blocked or no window: skip rather than break the tool.
+    }
+  };
   return (
-    <div onChange={mark} onClick={mark}>
+    <div
+      onChange={() => {
+        mark();
+        trackUse();
+      }}
+      onClick={mark}
+    >
       {children}
     </div>
   );
