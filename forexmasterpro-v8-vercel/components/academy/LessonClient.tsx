@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { CheckCircle2, ChevronDown, Circle, ListTree } from 'lucide-react';
 import type { Catalog } from '@/lib/academy';
+import { trackEvent } from '@/lib/analytics';
 import { ProgressBar, useAcademyProgress } from './progress';
 
 export function LessonSidebar({ catalog, currentSlug }: { catalog: Catalog; currentSlug: string }) {
@@ -67,7 +68,10 @@ export function MarkCompleteButton({ slug }: { slug: string }) {
       type="button"
       className={complete ? 'btn secondary' : 'btn'}
       aria-pressed={complete}
-      onClick={() => toggleComplete(slug)}
+      onClick={() => {
+        if (!complete) trackEvent('lesson_complete', { lesson: slug });
+        toggleComplete(slug);
+      }}
     >
       {complete ? '✓ Completed — tap to undo' : 'Mark lesson as complete'}
     </button>
