@@ -1,5 +1,8 @@
 import type { MetadataRoute } from 'next';
 import { ALL_LESSONS } from '@/lib/academy';
+import { ASSESSMENTS } from '@/lib/academy/assessments';
+import { CALCULATORS } from '@/lib/calculators';
+import { REPLAY_EXERCISES } from '@/lib/replay-exercises';
 
 const BASE = 'https://forexmasterprofx.com';
 
@@ -11,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/brokers', '/brokers/ic-markets', '/brokers/vantage',
     '/prop-firms', '/prop-firms/ftmo', '/prop-firms/blue-guardian',
     '/prop-firms/the-5ers',
+    '/calculators', '/programme', '/replay',
   ];
   return [
     ...pages.map((path) => ({
@@ -22,6 +26,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${BASE}/academy/${r.lesson.slug}`,
       changeFrequency: 'monthly' as const,
       priority: 0.7,
+    })),
+    ...ASSESSMENTS.map((a) => ({
+      url: `${BASE}/academy/assessment/${a.id}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
+    ...CALCULATORS.map((c) => ({
+      url: `${BASE}/calculators/${c.slug}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
+    ...REPLAY_EXERCISES.map((e) => ({
+      url: `${BASE}/replay/${e.slug}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
     })),
   ];
 }
