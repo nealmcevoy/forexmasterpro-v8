@@ -174,6 +174,62 @@ export default function Community() {
         </p>
       </section>
 
+      <h2 style={{ marginTop: 32 }}>How joining works — three simple steps</h2>
+      <div className="grid">
+        <div className="card">
+          <p className="roadmap-stage">Step 1</p>
+          <h3>Become a Founding Member</h3>
+          <p>
+            Join at <strong>£9.99/month</strong> — the founding price for the
+            first 100 paying members, locked in while you stay continuously
+            subscribed. Payment is handled securely by Stripe; billed monthly,
+            no long-term contract, cancel anytime.
+          </p>
+          <p style={{ marginBottom: 0 }}>
+            <Link className="btn" href={STRIPE_CHECKOUT_URL}>
+              Become a Founding Member — £9.99/month
+            </Link>
+          </p>
+        </div>
+        <div className="card">
+          <p className="roadmap-stage">Step 2</p>
+          <h3>Create your free site account</h3>
+          <p>
+            Create (or sign in to) your free ForexMasterProFX account using{' '}
+            <strong>the same email you paid with</strong> — that is how your
+            membership is recognised. The account itself is free forever,
+            member or not.
+          </p>
+          <p style={{ marginBottom: 0 }}>
+            <Link href="/journal">Create your free account →</Link>
+          </p>
+        </div>
+        <div className="card">
+          <p className="roadmap-stage">Step 3</p>
+          <h3>Link Discord, get your private invite</h3>
+          <p>
+            On your <Link href="/dashboard">dashboard</Link> or the{' '}
+            <Link href="/welcome">welcome page</Link>, add your Discord user
+            ID. Once your membership is verified, your invite to the private
+            community is issued to you personally —{' '}
+            <strong>there is no public invite link</strong>, so the community
+            stays members-only.
+          </p>
+          <p style={{ marginBottom: 0 }}>
+            <Link href="/welcome">See the welcome checklist →</Link>
+          </p>
+        </div>
+      </div>
+      <p className="muted small" style={{ marginTop: 12 }}>
+        Until membership automation is fully switched on, Neal verifies new
+        members manually, so step 3 can take a little while — you will not be
+        charged twice for waiting, and if anything looks stuck, email{' '}
+        <a href="mailto:support@forexmasterprofx.com">
+          support@forexmasterprofx.com
+        </a>
+        .
+      </p>
+
       <h2 style={{ marginTop: 32 }}>Questions people ask</h2>
       <h3>Do I need Premium to learn?</h3>
       <p>
@@ -192,11 +248,33 @@ export default function Community() {
         with me. What you get from day one is the daily diary, the breakdowns, direct
         access to ask questions, and a say in how it grows.
       </p>
-      <h3>Can I cancel?</h3>
+      <h3>How do I get into the Discord?</h3>
       <p>
-        Yes, anytime — there&apos;s no long-term contract. Just bear in mind the
-        founding £9.99/month price is locked in only while you stay continuously
-        subscribed.
+        There is no public invite link — deliberately. After you join, create
+        your free site account with the same email you paid with, then add
+        your Discord user ID on your <Link href="/dashboard">dashboard</Link>{' '}
+        or the <Link href="/welcome">welcome page</Link>. Once your membership
+        is verified, your invite is issued to you privately. That keeps the
+        community genuinely members-only, with no drive-by spam.
+      </p>
+      <h3>Can I cancel? What happens if I do?</h3>
+      <p>
+        Yes, anytime — there&apos;s no long-term contract. If you cancel, your
+        Premium access (the private community and the member diary) runs until
+        the end of the period you have paid for, then ends; a cancelled or
+        expired subscription loses private community access. Everything free
+        stays free either way. Just bear in mind the founding £9.99/month
+        price is locked in only while you stay continuously subscribed — if
+        you leave and come back later, you would rejoin at whatever the price
+        is then.
+      </p>
+      <h3>What are the community rules?</h3>
+      <p>
+        Simple ones, firmly kept: education only — no signals, no trade calls,
+        no pressure on anyone to take a trade, and no personalised financial
+        advice. No harassment, no misleading profit claims, and no
+        unauthorised promotions. Trades are shared after the fact as a diary
+        so we can all learn from them, win or lose.
       </p>
 
       <h2 style={{ marginTop: 32 }}>Weekly rhythm</h2>
