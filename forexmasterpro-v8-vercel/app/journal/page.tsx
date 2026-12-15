@@ -1,7 +1,9 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { NotebookPen } from 'lucide-react';
+import Link from 'next/link';
+import { CheckCircle2, NotebookPen, Shield } from 'lucide-react';
 import SectionHeader from '@/components/SectionHeader';
+import JournalAnalytics from '@/components/journal/JournalAnalytics';
 import CommunityInvite from '@/components/CommunityInvite';
 import NextStep from '@/components/NextStep';
 import { supabase, supabaseConfigured } from '@/lib/supabase';
@@ -78,7 +80,38 @@ export default function Journal() {
 
   if (!user) return (<>
     <SectionHeader icon={NotebookPen} eyebrow="Free, forever" title="Your Free Trading Journal" />
-    <p>Get your free daily journal — keep on top of your trades and prove your success. To access your free trading journal, create a free account below.</p>
+    <p>Get your free daily journal — keep on top of your trades and see your results honestly, in R. To access your free trading journal, create a free account below.</p>
+    <div className="grid" style={{ margin: '24px 0' }}>
+      <div className="card" style={{ borderTop: '4px solid var(--gold)' }}>
+        <h3>With a free account</h3>
+        <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+          {[
+            'Your journal is saved to your account, so your trades are there whenever you sign in.',
+            'Your learning progress syncs across devices — start a lesson on one, carry on on another.',
+            'Your dashboard brings your progress and journal together in one place.',
+          ].map(line => (
+            <li key={line} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', marginBottom: 10 }}>
+              <CheckCircle2 size={20} aria-hidden="true" style={{ flex: 'none', color: 'var(--green)', marginTop: 3 }} />
+              <span>{line}</span>
+            </li>
+          ))}
+        </ul>
+        <p style={{ marginBottom: 0 }}><Link href="/dashboard">See your dashboard</Link> once you are signed in.</p>
+      </div>
+      <div className="card">
+        <h3>Without an account</h3>
+        <p>
+          You can still work through the Academy, the roadmap and the 30-day programme — but that
+          progress stays on this device only. Clear your browser data or switch devices and it
+          will not follow you. The journal itself needs an account, because your trades are saved
+          to it rather than kept in your browser.
+        </p>
+        <p style={{ display: 'flex', gap: 10, alignItems: 'flex-start', marginBottom: 0 }}>
+          <Shield size={20} aria-hidden="true" style={{ flex: 'none', color: 'var(--navy)', marginTop: 3 }} />
+          <span><strong>Your data is yours.</strong> Your journal and progress are never sold.</span>
+        </p>
+      </div>
+    </div>
     <form onSubmit={e => { e.preventDefault(); auth(); }}>
       {mode === 'signup' && <><label>First name</label><input value={firstName} onChange={e => setFirstName(e.target.value)} required /></>}
       <label>Email</label><input type="email" value={email} onChange={e => setEmail(e.target.value)} required />
@@ -92,8 +125,9 @@ export default function Journal() {
   const totalR = trades.reduce((s, t) => s + (t.result_r || 0), 0);
   return (<>
     <SectionHeader icon={NotebookPen} eyebrow="Free, forever" title="Your Free Trading Journal" />
-    <p>Signed in as {user.email} — <button className="btn secondary" onClick={async () => { await supabase.auth.signOut(); setUser(null); }}>Sign out</button></p>
+    <p>Signed in as {user.email} — <Link href="/dashboard">Your dashboard</Link> · <button className="btn secondary" onClick={async () => { await supabase.auth.signOut(); setUser(null); }}>Sign out</button></p>
     <p><strong>{trades.length} trades · {totalR > 0 ? '+' : ''}{totalR.toFixed(2)}R total</strong></p>
+    <JournalAnalytics trades={trades} />
     <form onSubmit={e => { e.preventDefault(); saveTrade(); }}>
       <label>Pair</label><input value={form.pair || ''} onChange={e => setForm({ ...form, pair: e.target.value })} />
       <label>Direction</label><select value={form.direction} onChange={e => setForm({ ...form, direction: e.target.value as 'Long' | 'Short' })}><option>Long</option><option>Short</option></select>
