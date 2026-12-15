@@ -1,6 +1,8 @@
 import { BarChart3, ListChecks, TrendingUp, Target, Scale, PiggyBank } from 'lucide-react';
 import SectionHeader from '@/components/SectionHeader';
 import { BACKTEST_MONTHS, backtestTotals } from '@/lib/data';
+import CommunityInvite from '@/components/CommunityInvite';
+import NextStep from '@/components/NextStep';
 export default function Results() {
   const t = backtestTotals();
   return (<>
@@ -20,5 +22,12 @@ export default function Results() {
     </tbody></table>
     </div>
     <p className="muted small">Historical backtesting, demo forward testing and live trading are kept completely separate.</p>
+    <CommunityInvite line="Want help learning to backtest honestly?" />
+    <NextStep
+      title="Test it yourself"
+      text="The rules are public and the numbers are checkable. Follow the free roadmap to set up your charts and run your own historical practice."
+      href="/start-here"
+      cta="Open your free roadmap"
+    />
   </>);
 }
