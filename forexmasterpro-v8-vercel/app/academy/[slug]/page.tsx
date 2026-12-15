@@ -9,6 +9,7 @@ import LessonBody from '@/components/academy/LessonBody';
 import QuizRunner from '@/components/quiz/QuizRunner';
 import { LessonSidebar, MarkCompleteButton } from '@/components/academy/LessonClient';
 import { DifficultyBadge } from '@/components/academy/AcademyClient';
+import BookmarkButton from '@/components/academy/BookmarkButton';
 import CommunityInvite from '@/components/CommunityInvite';
 
 export function generateStaticParams() {
@@ -70,6 +71,7 @@ export default function LessonPage({ params }: { params: { slug: string } }) {
         <p className="lesson-meta">
           <DifficultyBadge level={lesson.difficulty} />
           <span className="muted"><Clock size={14} aria-hidden="true" style={{ verticalAlign: -2 }} /> About {lesson.minutes} minutes</span>
+          <BookmarkButton slug={lesson.slug} />
         </p>
         <p className="lesson-summary">{lesson.summary}</p>
 
