@@ -251,6 +251,7 @@ export default function RoadmapClient({
     if (!loaded) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      window.dispatchEvent(new Event('fmp-progress-sync'));
     } catch {
       // Storage full or blocked: the roadmap still works for this visit.
     }
