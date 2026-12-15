@@ -7,6 +7,8 @@ import { REPLAY_EXERCISES } from '@/lib/replay-exercises';
 const BASE = 'https://forexmasterprofx.com';
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  // Public, indexable pages only. /welcome (member onboarding), /dashboard,
+  // /admin and /api are deliberately excluded — see robots.ts.
   const pages = [
     '', '/start-here', '/academy', '/strategy', '/results', '/journal',
     '/community', '/pricing', '/partners', '/reviews', '/about',
