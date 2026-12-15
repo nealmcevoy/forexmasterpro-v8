@@ -18,6 +18,7 @@ import { STRIPE_CHECKOUT_URL, RISK_WARNING, backtestTotals } from '@/lib/data';
 import { TOTAL_LESSONS, TOTAL_HOURS, STAGES } from '@/lib/academy';
 import HeroChart from '@/components/HeroChart';
 import FounderIntro from '@/components/FounderIntro';
+import EmailCapture from '@/components/EmailCapture';
 
 export const metadata = {
   title: 'ForexMasterProFX — One Strategy. One Trade a Day. No Signals. No Hype.',
@@ -270,6 +271,8 @@ export default function Home() {
           subscribed. Cancel anytime.
         </p>
       </section>
+
+      <EmailCapture variant="homepage" />
 
       <div className="warn">{RISK_WARNING}</div>
     </>

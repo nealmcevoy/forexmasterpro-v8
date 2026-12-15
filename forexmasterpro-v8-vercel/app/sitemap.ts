@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/brokers', '/brokers/ic-markets', '/brokers/vantage',
     '/prop-firms', '/prop-firms/ftmo', '/prop-firms/blue-guardian',
     '/prop-firms/the-5ers',
-    '/calculators', '/programme', '/replay', '/certificate',
+    '/calculators', '/programme', '/replay', '/certificate', '/privacy',
   ];
   return [
     ...pages.map((path) => ({
