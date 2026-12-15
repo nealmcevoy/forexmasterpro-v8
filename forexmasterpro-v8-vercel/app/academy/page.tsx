@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { BookOpen, Crosshair, GraduationCap, Shield, TrendingUp } from 'lucide-react';
+import { Award, BookOpen, Crosshair, GraduationCap, Shield, TrendingUp } from 'lucide-react';
 import { STAGES, TOTAL_HOURS, TOTAL_LESSONS, catalog, stageMinutes } from '@/lib/academy';
 import { ASSESSMENTS } from '@/lib/academy/assessments';
 import { RISK_WARNING } from '@/lib/data';
@@ -78,6 +78,21 @@ export default function AcademyPage() {
           questionCount: a.questions.length,
         }))}
       />
+
+      <section className="card" style={{ margin: '28px 0' }} aria-label="Certificate of Completion">
+        <h3>
+          <Award size={20} aria-hidden="true" style={{ verticalAlign: -3, marginRight: 6 }} />
+          Earn your Certificate of Completion
+        </h3>
+        <p className="muted">
+          Complete all {TOTAL_LESSONS} lessons and pass the final assessment to earn your
+          completion certificate — printable, with your name on it. It is an educational
+          completion certificate, not a qualification.
+        </p>
+        <p style={{ marginBottom: 0 }}>
+          <Link className="btn secondary" href="/certificate">See your certificate progress</Link>
+        </p>
+      </section>
 
       <section aria-label="Practice tools" style={{ margin: '28px 0' }}>
         <h2>Learn it, then practise it</h2>
