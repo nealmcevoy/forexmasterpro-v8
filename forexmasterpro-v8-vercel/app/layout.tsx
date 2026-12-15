@@ -2,6 +2,7 @@ import './globals.css';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import SiteNav from '@/components/SiteNav';
+import ProgressSync from '@/components/ProgressSync';
 
 export const metadata = {
   title: 'ForexMasterProFX — Know Your Edge Before You Trade',
@@ -13,6 +14,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-GB">
       <body>
+        <ProgressSync />
         <header className="site">
           <SiteNav />
         </header>
