@@ -5,8 +5,12 @@ const BASE = 'https://forexmasterprofx.com';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
-    '', '/academy', '/strategy', '/results', '/journal',
-    '/community', '/pricing', '/partners', '/reviews',
+    '', '/start-here', '/academy', '/strategy', '/results', '/journal',
+    '/community', '/pricing', '/partners', '/reviews', '/about',
+    '/tools', '/tools/tradingview', '/tools/luxalgo-sessions',
+    '/brokers', '/brokers/ic-markets', '/brokers/vantage',
+    '/prop-firms', '/prop-firms/ftmo', '/prop-firms/blue-guardian',
+    '/prop-firms/the-5ers',
   ];
   return [
     ...pages.map((path) => ({
