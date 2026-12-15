@@ -8,6 +8,7 @@ import { ProgressDashboard, StageSections } from '@/components/academy/AcademyCl
 import { AssessmentStatus, QuizProgressLine } from '@/components/academy/AssessmentStatus';
 import AchievementsPanel from '@/components/achievements/AchievementsPanel';
 import NextStep from '@/components/NextStep';
+import EmailCapture from '@/components/EmailCapture';
 
 export const metadata: Metadata = {
   title: 'Free Forex Academy — ForexMasterProFX',
@@ -18,8 +19,47 @@ export const metadata: Metadata = {
 const STAGE_ICONS = [BookOpen, Shield, Crosshair, TrendingUp];
 
 export default function AcademyPage() {
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: 'ForexMasterProFX Academy',
+    description: `A complete free forex education: ${TOTAL_LESSONS} structured lessons in 4 stages, from absolute beginner to a disciplined, mechanical trading plan built around one EUR/USD strategy. Education only — no signals, no hype.`,
+    url: 'https://forexmasterprofx.com/academy',
+    provider: {
+      '@type': 'Organization',
+      name: 'ForexMasterProFX',
+      url: 'https://forexmasterprofx.com',
+    },
+    educationalLevel: 'Beginner',
+    isAccessibleForFree: true,
+    inLanguage: 'en-GB',
+    teaches: [
+      'Forex foundations: pairs, pips, spreads, leverage and trading sessions',
+      'Reading charts, market structure and breakouts',
+      'Risk management, position sizing and the maths of an edge',
+      'The Sydney Breakout strategy and honest backtesting',
+      'Trading psychology, journaling and discipline',
+    ],
+    hasCourseInstance: {
+      '@type': 'CourseInstance',
+      courseMode: 'online',
+      courseWorkload: `PT${TOTAL_HOURS}H`,
+      instructor: { '@type': 'Person', name: 'Neal McEvoy' },
+    },
+    offers: {
+      '@type': 'Offer',
+      category: 'Free',
+      price: 0,
+      priceCurrency: 'GBP',
+    },
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <section className="hero academy-hero">
         <p className="section-eyebrow">Free, forever — no account needed</p>
         <h1>The ForexMasterPro Academy</h1>
@@ -129,6 +169,8 @@ export default function AcademyPage() {
         </p>
         <p><Link className="btn" href="/pricing">See Premium membership</Link></p>
       </section>
+
+      <EmailCapture variant="academy" />
 
       <p className="warn">{RISK_WARNING}</p>
 
