@@ -4,6 +4,7 @@ import { BookOpen, Crosshair, GraduationCap, Shield, TrendingUp } from 'lucide-r
 import { STAGES, TOTAL_HOURS, TOTAL_LESSONS, catalog, stageMinutes } from '@/lib/academy';
 import { RISK_WARNING } from '@/lib/data';
 import { ProgressDashboard, StageSections } from '@/components/academy/AcademyClient';
+import NextStep from '@/components/NextStep';
 
 export const metadata: Metadata = {
   title: 'Free Forex Academy — ForexMasterProFX',
@@ -77,6 +78,13 @@ export default function AcademyPage() {
       </section>
 
       <p className="warn">{RISK_WARNING}</p>
+
+      <NextStep
+        title="Put the lessons into practice"
+        text="Learning is step one. The free roadmap walks you through setting up your charts, learning the strategy and practising it safely."
+        href="/start-here"
+        cta="Open your free roadmap"
+      />
     </>
   );
 }
