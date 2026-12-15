@@ -50,6 +50,7 @@ export default function ExerciseClient({
         REPLAY_PROGRESS_KEY,
         JSON.stringify({ completed: Array.from(completed) }),
       );
+      window.dispatchEvent(new Event('fmp-progress-sync'));
       setAlreadyDone(true);
     } catch {
       // Storage unavailable (private mode etc.) — the exercise still works.
