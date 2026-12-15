@@ -11,7 +11,6 @@ import {
   Bookmark,
   CalendarDays,
   CloudUpload,
-  Crown,
   GraduationCap,
   HardDrive,
   History,
@@ -24,6 +23,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import SectionHeader from '@/components/SectionHeader';
+import MembershipStatus from '@/components/membership/MembershipStatus';
 import { ProgressBar } from '@/components/academy/progress';
 import { evaluateAchievements, type Achievement } from '@/lib/achievements';
 import {
@@ -668,34 +668,10 @@ export default function DashboardClient({
               </p>
             </section>
 
-            <section className="card" aria-label="Membership">
-              <CardHead icon={Crown} title="Membership" />
-              {signedIn ? (
-                <p>
-                  <span className="tag">Free account</span>{' '}
-                  <span className="muted">{user?.email}</span>
-                </p>
-              ) : (
-                <p>
-                  <span className="tag">No account yet</span>
-                </p>
-              )}
-              <p className="muted">
-                The Academy, strategy, journal, calculators and programme are free forever —
-                that does not change. Premium adds the private community: daily trade diary and
-                breakdowns, accountability and member Q&amp;A, for £9.99/month for the first 100
-                founding members.
-              </p>
-              <p className="muted small">
-                Premium membership is verified by the owner; if you have joined, your community
-                access is activated manually — this page will never guess at it.
-              </p>
-              <p style={{ marginBottom: 0 }}>
-                <Link href="/pricing">See Premium →</Link>
-                {' · '}
-                <Link href="/hub">Premium Members&apos; Hub →</Link>
-              </p>
-            </section>
+            {/* Real membership status from the memberships table (Phase 5).
+                Falls back honestly to Free + manual verification until the
+                automation is switched on — never guesses Premium. */}
+            <MembershipStatus />
           </div>
         </>
       )}
