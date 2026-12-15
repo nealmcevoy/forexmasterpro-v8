@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, HelpCircle, RotateCcw, XCircle } from 'lucide-react';
 import type { QuizQuestion } from '@/lib/academy/quiz-types';
+import { trackEvent } from '@/lib/analytics';
 import {
   PASS_MARK,
   getAssessmentResults,
@@ -49,8 +50,11 @@ export default function QuizRunner({ questions, id, kind, heading, intro }: Prop
           : recordAssessmentResult(id, score, questions.length);
       setBest(result);
       setRecorded(true);
+      if (passed) {
+        trackEvent('quiz_pass', { quiz: id, kind, score, total: questions.length });
+      }
     }
-  }, [finished, recorded, id, kind, score, questions.length]);
+  }, [finished, recorded, id, kind, score, questions.length, passed]);
 
   const choose = (qi: number, oi: number) => {
     if (answers[qi] !== null) return; // locked once answered
