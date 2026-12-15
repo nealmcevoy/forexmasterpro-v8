@@ -2,8 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BookOpen, Crosshair, GraduationCap, Shield, TrendingUp } from 'lucide-react';
 import { STAGES, TOTAL_HOURS, TOTAL_LESSONS, catalog, stageMinutes } from '@/lib/academy';
+import { ASSESSMENTS } from '@/lib/academy/assessments';
 import { RISK_WARNING } from '@/lib/data';
 import { ProgressDashboard, StageSections } from '@/components/academy/AcademyClient';
+import { AssessmentStatus, QuizProgressLine } from '@/components/academy/AssessmentStatus';
+import AchievementsPanel from '@/components/achievements/AchievementsPanel';
 import NextStep from '@/components/NextStep';
 
 export const metadata: Metadata = {
@@ -31,6 +34,7 @@ export default function AcademyPage() {
       </section>
 
       <ProgressDashboard catalog={catalog()} />
+      <QuizProgressLine totalLessons={TOTAL_LESSONS} />
 
       <section aria-label="Your learning roadmap" style={{ margin: '24px 0' }}>
         <h2>Your roadmap</h2>
@@ -65,6 +69,40 @@ export default function AcademyPage() {
       </section>
 
       <StageSections catalog={catalog()} />
+
+      <AssessmentStatus
+        assessments={ASSESSMENTS.map((a) => ({
+          id: a.id,
+          title: a.title,
+          description: a.description,
+          questionCount: a.questions.length,
+        }))}
+      />
+
+      <section aria-label="Practice tools" style={{ margin: '28px 0' }}>
+        <h2>Learn it, then practise it</h2>
+        <div className="entry-points">
+          <Link className="entry-point" href="/programme">
+            <h3>30-Day Trader Development Programme</h3>
+            <p>A day-by-day plan — learn, set up, practise on demo, journal and review, with ticks and reflections saved on this device.</p>
+            <strong>Start the programme →</strong>
+          </Link>
+          <Link className="entry-point" href="/replay">
+            <h3>Guided replay exercises</h3>
+            <p>Ten step-by-step chart exercises for the Sydney breakout: mark the range, spot confirmation, place stops and targets, call no-trade days.</p>
+            <strong>Practise the strategy →</strong>
+          </Link>
+          <Link className="entry-point" href="/calculators">
+            <h3>Trading calculators</h3>
+            <p>Position size, pip value, expectancy, losing streaks and more — with the formula explained every time, not just the answer.</p>
+            <strong>Open the calculators →</strong>
+          </Link>
+        </div>
+      </section>
+
+      <AchievementsPanel
+        stageSlugs={catalog().stages.map((s) => s.lessons.map((l) => l.slug))}
+      />
 
       <section className="card member-card" style={{ marginTop: 24 }} aria-label="Premium community">
         <h2>Learning is free. You do not have to do it alone.</h2>
