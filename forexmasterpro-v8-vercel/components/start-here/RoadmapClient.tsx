@@ -687,15 +687,23 @@ export default function RoadmapClient({
           real, including the ones you correctly skipped.
         </p>
         <p>
-          We are also building out our own{' '}
-          <Link href="/replay">Replay Academy</Link> for guided practice. In the
-          interests of honesty: licensed historical data is not connected yet,
-          so the exercises there are clearly labelled synthetic demonstrations
-          for learning the mechanics — useful, but not real market history, so
-          do not read anything into their results. Bar Replay on TradingView is
+          Start with our <Link href="/replay">guided replay exercises</Link> — ten
+          step-by-step chart exercises covering marking the range, spotting the
+          confirmation candle, placing stops and targets, and recognising no-trade
+          days. In the interests of honesty: licensed historical data is not
+          connected yet, so those exercises use clearly labelled illustrative
+          charts for learning the mechanics — useful, but not real market history,
+          so do not read anything into their results. Bar Replay on TradingView is
           where your serious practice happens for now. Check what your
           TradingView plan includes, as replay features can sit behind paid
           plans; you may not need them to begin.
+        </p>
+        <p>
+          Want structure? The free{' '}
+          <Link href="/programme">30-Day Trader Development Programme</Link> turns
+          all of this into a day-by-day plan, and the{' '}
+          <Link href="/calculators">calculators</Link> check your position sizing,
+          expectancy and losing-streak maths as you go.
         </p>
         <p>
           <strong>When are you ready to move on?</strong> There is no magic
@@ -705,9 +713,12 @@ export default function RoadmapClient({
           losing practice trade no longer makes you want to change everything.
           If in doubt, practise longer. The market is not going anywhere.
         </p>
-        <p>
+        <p style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
           <Link className="btn secondary" href="/replay">
-            Visit the Replay Academy
+            Guided replay exercises
+          </Link>
+          <Link className="btn secondary" href="/programme">
+            30-Day Programme
           </Link>
         </p>
       </StepCard>
