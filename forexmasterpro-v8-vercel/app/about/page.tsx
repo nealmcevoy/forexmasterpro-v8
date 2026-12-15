@@ -7,9 +7,9 @@ import NextStep from '@/components/NextStep';
 import { getPartner, partnerUrl, AFFILIATE_DISCLOSURE } from '@/lib/affiliates';
 
 export const metadata = {
-  title: 'My Story — Neal McEvoy, Founder of ForexMasterProFX',
+  title: 'Meet the Founder — Neal McEvoy, ForexMasterProFX',
   description:
-    'Seven or eight years of trading, thousands spent on courses, and the one-strategy approach that finally worked. Meet Neal McEvoy, founder of ForexMasterProFX.',
+    'Trader, business owner and professional overthinker. Neal, a dad of two from Plymouth, on why he built ForexMasterProFX — one strategy, one trade a day, no hype.',
 };
 
 export default function About() {
@@ -18,9 +18,9 @@ export default function About() {
     <>
       <SectionHeader
         icon={User}
-        eyebrow="My story"
-        title="About Neal McEvoy"
-        sub="The expensive way round, so you don't have to take it."
+        eyebrow="Meet the founder"
+        title="Trader, Business Owner and Professional Overthinker"
+        sub="Let's make trading a little less complicated — and hopefully a lot less lonely."
       />
 
       <FounderIntro variant="full" />
