@@ -3,8 +3,10 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { AlertTriangle, ArrowLeft, ArrowRight, CheckCircle2, Clock, PencilLine, Target } from 'lucide-react';
 import { ALL_LESSONS, TOTAL_LESSONS, catalog, getLesson, neighbours } from '@/lib/academy';
+import { getLessonQuiz } from '@/lib/academy/quizzes';
 import { RISK_WARNING } from '@/lib/data';
 import LessonBody from '@/components/academy/LessonBody';
+import QuizRunner from '@/components/quiz/QuizRunner';
 import { LessonSidebar, MarkCompleteButton } from '@/components/academy/LessonClient';
 import { DifficultyBadge } from '@/components/academy/AcademyClient';
 import CommunityInvite from '@/components/CommunityInvite';
@@ -103,6 +105,45 @@ export default function LessonPage({ params }: { params: { slug: string } }) {
             {lesson.keyTakeaways.map((t, i) => <li key={i}>{t}</li>)}
           </ul>
         </section>
+
+        {getLessonQuiz(lesson.slug) && (
+          <QuizRunner
+            questions={getLessonQuiz(lesson.slug) as NonNullable<ReturnType<typeof getLessonQuiz>>}
+            id={lesson.slug}
+            kind="quiz"
+            heading="Check your understanding"
+            intro="A few quick questions on this lesson. You get feedback on every answer — retake it any time."
+          />
+        )}
+
+        {lesson.slug === 'the-sydney-breakout-strategy' && (
+          <section className="card lesson-exercise" aria-label="Guided replay practice">
+            <h2>Practise it step by step</h2>
+            <p>
+              Reading the rules is one thing; spotting them on a chart is another. Work
+              through the guided replay exercises — marking the range, finding the
+              confirmation candle, placing the stop and target, and recognising no-trade
+              days — then practise for real with TradingView Bar Replay.
+            </p>
+            <p>
+              <Link className="btn" href="/replay">Open the guided replay exercises</Link>
+            </p>
+          </section>
+        )}
+
+        {lesson.slug === 'your-plan-and-the-30-day-demo-challenge' && (
+          <section className="card lesson-exercise" aria-label="30-Day Programme">
+            <h2>Your next 30 days, mapped out</h2>
+            <p>
+              The interactive 30-Day Trader Development Programme turns this lesson into a
+              day-by-day plan: learn, set up, practise on demo, journal, review. Tick off
+              each day and keep a short reflection as you go.
+            </p>
+            <p>
+              <Link className="btn" href="/programme">Start the 30-Day Programme</Link>
+            </p>
+          </section>
+        )}
 
         <div className="lesson-complete-row">
           <MarkCompleteButton slug={lesson.slug} />
