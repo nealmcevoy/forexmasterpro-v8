@@ -6,6 +6,7 @@ import SectionHeader from '@/components/SectionHeader';
 import JournalAnalytics from '@/components/journal/JournalAnalytics';
 import CommunityInvite from '@/components/CommunityInvite';
 import NextStep from '@/components/NextStep';
+import EmailCapture from '@/components/EmailCapture';
 import { supabase, supabaseConfigured } from '@/lib/supabase';
 import { bumpJournalCount, seedJournalCount } from '@/lib/learning-store';
 import type { Trade } from '@/lib/data';
@@ -120,6 +121,7 @@ export default function Journal() {
     </form>
     <p><button className="btn secondary" onClick={() => setMode(mode === 'signup' ? 'signin' : 'signup')}>{mode === 'signup' ? 'I already have an account — sign in' : 'Create a free account'}</button></p>
     {msg && <p>{msg}</p>}
+    <EmailCapture variant="journal" />
   </>);
 
   const totalR = trades.reduce((s, t) => s + (t.result_r || 0), 0);
@@ -155,5 +157,6 @@ export default function Journal() {
       href="/start-here"
       cta="Back to your roadmap"
     />
+    <EmailCapture variant="journal" />
   </>);
 }
