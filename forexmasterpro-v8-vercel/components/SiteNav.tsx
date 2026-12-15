@@ -26,6 +26,7 @@ const GROUPS: NavGroup[] = [
       { href: '/brokers', label: 'Forex Brokers', blurb: 'Choosing a broker, explained' },
       { href: '/prop-firms', label: 'Prop Firms', blurb: 'Evaluations without the hype' },
       { href: '/tools', label: 'Recommended Tools', blurb: 'TradingView, LuxAlgo, MT5' },
+      { href: '/calculators', label: 'Calculators', blurb: 'Position size, expectancy, streaks' },
       { href: '/partners', label: 'Partners & Offers', blurb: 'Who we link to, and why' },
     ],
   },
@@ -127,6 +128,7 @@ export default function SiteNav() {
           <Link href="/brokers" onClick={closeAll}>Forex Brokers</Link>
           <Link href="/prop-firms" onClick={closeAll}>Prop Firms</Link>
           <Link href="/tools" onClick={closeAll}>Recommended Tools</Link>
+          <Link href="/calculators" onClick={closeAll}>Calculators</Link>
           <Link href="/partners" onClick={closeAll}>Partners &amp; Offers</Link>
           <p className="nav-mobile-head">Community</p>
           <Link href="/community" onClick={closeAll}>Premium Community</Link>
