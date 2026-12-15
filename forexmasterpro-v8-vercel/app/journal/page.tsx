@@ -5,6 +5,7 @@ import SectionHeader from '@/components/SectionHeader';
 import CommunityInvite from '@/components/CommunityInvite';
 import NextStep from '@/components/NextStep';
 import { supabase, supabaseConfigured } from '@/lib/supabase';
+import { bumpJournalCount, seedJournalCount } from '@/lib/learning-store';
 import type { Trade } from '@/lib/data';
 
 function emptyTrade(): Partial<Trade> {
@@ -28,7 +29,7 @@ export default function Journal() {
 
   const load = async (uid: string) => {
     const { data } = await supabase.from('trades').select('*').eq('user_id', uid).order('date', { ascending: false });
-    if (data) setTrades(data as Trade[]);
+    if (data) { setTrades(data as Trade[]); seedJournalCount(data.length); }
   };
   useEffect(() => { if (user) load(user.id); }, [user]);
 
@@ -62,7 +63,7 @@ export default function Journal() {
     const payload = { user_id: user.id, pair: form.pair, direction: form.direction, date: form.date, entry: form.entry, stop: form.stop, take_profit: form.take_profit, result_r: form.result_r, plan_followed: form.plan_followed, emotion: form.emotion, notes: form.notes, screenshot_path };
     const { error } = await supabase.from('trades').insert(payload);
     if (error) return setMsg('Could not save trade: ' + error.message);
-    setMsg('Trade saved.'); setForm(emptyTrade()); setFile(null); load(user.id);
+    setMsg('Trade saved.'); bumpJournalCount(); setForm(emptyTrade()); setFile(null); load(user.id);
     } finally { setSaving(false); }
   };
 
