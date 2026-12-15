@@ -26,7 +26,7 @@ export default function Home() {
       <p className="small muted">First 100 paying members only. Locked in while continuously subscribed.</p>
     </section>
     <div className="grid" style={{marginTop:16}}>
-      <div className="card"><span className="card-icon" aria-hidden="true"><GraduationCap size={24} strokeWidth={2} /></span><h3>Academy</h3><p>20 lessons in 4 stages — from forex foundations to consistent trading.</p><Link href="/academy">Open the Academy →</Link></div>
+      <div className="card"><span className="card-icon" aria-hidden="true"><GraduationCap size={24} strokeWidth={2} /></span><h3>Academy</h3><p>44 lessons in 4 stages — from forex foundations to a disciplined, mechanical trading plan. Free, forever.</p><Link href="/academy">Open the Academy →</Link></div>
       <div className="card"><span className="card-icon" aria-hidden="true"><Crosshair size={24} strokeWidth={2} /></span><h3>Strategy</h3><p>The Sydney breakout: EUR/USD, confirmed 5-minute close, swing stop, 1:2, one trade a day.</p><Link href="/strategy">See the strategy →</Link></div>
       <div className="card"><span className="card-icon" aria-hidden="true"><BarChart3 size={24} strokeWidth={2} /></span><h3>Results</h3><p>Honest backtesting: {t.wins} wins / {t.losses} losses, {t.netR > 0 ? '+' : ''}{t.netR}R. Test it yourself — the full breakdown is on the Results page.</p><Link href="/results">See the results →</Link></div>
       <div className="card"><span className="card-icon" aria-hidden="true"><NotebookPen size={24} strokeWidth={2} /></span><h3>Journal</h3><p>Your free trading journal — keep on top of your trades and prove your success.</p><Link href="/journal">Open the journal →</Link></div>
