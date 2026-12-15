@@ -296,7 +296,7 @@ Costs also explain why trade frequency matters. A strategy taking one trade a da
         },
         {
           heading: 'Sample caveats you must keep in mind',
-          body: `An expectancy calculated from past trades is an *estimate*, and estimates from small samples wobble a lot. The 227-trade backtest is a reasonable sample, but it is still one historical period, tested manually, before costs, with December incomplete — the backtesting lesson covers those limitations honestly. The live diary so far (10 trades, 7 wins, 3 losses, +11R) is far too small to estimate expectancy from: 7 wins from 10 is a 70% win rate, well above the backtest's 43.61%, and nobody should expect 70% to continue.
+          body: `An expectancy calculated from past trades is an *estimate*, and estimates from small samples wobble a lot. The 227-trade backtest is a reasonable sample, but it is still one historical period, tested manually, before costs, with December incomplete — the backtesting lesson covers those limitations honestly. The live diary so far (11 trades, 7 wins, 4 losses, +10R) is far too small to estimate expectancy from: 7 wins from 11 is a 64% win rate, well above the backtest's 43.61%, and nobody should expect 64% to continue.
 
 Treat expectancy figures the way a scientist treats a measurement: useful, provisional, and always attached to the size and quality of the sample behind them. Your job as a student is not to believe a number but to understand how it was produced and what could make it wrong.`,
         },
@@ -595,10 +595,10 @@ What the law does promise is slower and more useful: over hundreds of trades, yo
 Notice the tension this creates. The statistics need hundreds of trades; your emotions want a verdict by Friday. Almost every beginner mistake in this area — abandoning methods early, oversizing after wins, revenge trading after losses — comes from demanding small-sample certainty from a large-sample process.`,
         },
         {
-          heading: 'An honest look at a 10-trade diary',
-          body: `Apply this to real figures. The live diary shared on this site currently stands at 10 trades: 7 wins, 3 losses, +11R (7 × +2R − 3 × 1R). That is a 70% win rate, far above the 43.61% win rate of the 227-trade backtest behind the same strategy.
+          heading: 'An honest look at an 11-trade diary',
+          body: `Apply this to real figures. The live diary shared on this site currently stands at 11 trades: 7 wins, 4 losses, +10R (7 × +2R − 4 × 1R). That is a 64% win rate, far above the 43.61% win rate of the 227-trade backtest behind the same strategy.
 
-Honest interpretation: +11R is a pleasing start, and it proves the trades were taken and recorded as described. It does **not** prove the strategy wins 70% of the time, and it does not prove the live edge matches the backtest. With a typical wobble of about ±15.7 percentage points at this sample size, a true 44% strategy producing 7 wins from 10 is unremarkable luck, and a true win rate well below 70% could easily have produced the same diary. The same logic would apply in reverse: 2 wins from the first 10 would not have disproved anything either.
+Honest interpretation: +10R is a pleasing start, and it proves the trades were taken and recorded as described. It does **not** prove the strategy wins 64% of the time, and it does not prove the live edge matches the backtest. With a typical wobble of about ±15.0 percentage points at this sample size, a true 44% strategy producing 7 wins from 11 is unremarkable luck, and a true win rate well below 64% could easily have produced the same diary. The same logic would apply in reverse: 2 wins from the first 11 would not have disproved anything either.
 
 This is said plainly because it is the standard you should apply everywhere, including to this site. Anyone presenting a short run of results as proof — however good it looks — is asking you to make the coin-flip mistake. The [[link:/results|results page]] reports the diary as it grows, and its meaning will grow with the sample.`,
         },
@@ -634,7 +634,7 @@ At one trade a day, 100 trades takes roughly five months of trading days. That t
         'Small samples have wide variance, so observed win rates can sit far from the true rate.',
         'At a 44% win rate, the typical wobble is about ±15.7 points over 10 trades but ±3.3 over 227.',
         'The law of large numbers works over hundreds of trades and never makes a win "due".',
-        'A 10-trade diary at +11R is a good start that proves little yet — and that honesty is the point.',
+        'An 11-trade diary at +10R is a good start that proves little yet — and that honesty is the point.',
         'Judge the process weekly; judge the strategy over 100–200+ trades taken to the same rules.',
       ],
       related: ['trading-expectancy', 'drawdown-and-losing-streaks', 'backtesting-a-strategy'],
@@ -855,7 +855,7 @@ If you test this strategy, these distinctions are where honesty is won or lost. 
 
 The caveats from the backtesting lesson apply in full. The test was **manual**, so judgement in identifying ranges and swings cannot be entirely ruled out. It was calculated **before costs**, so real expectancy will be lower once spreads and slippage are paid. **December was incomplete** in the test period. There are **no published trade-by-trade records**, so maximum drawdown and longest losing streak for the backtest cannot be quoted and should not be guessed.
 
-Live trading is shared after the fact in a public diary, currently **10 trades: 7 wins, 3 losses, +11R**. As the probability lesson explained, that is a small sample that proves little yet — a 70% win rate will not be the long-run figure, and the diary's value grows as trades accumulate. You can follow it on the [[link:/results|results page]].
+Live trading is shared after the fact in a public diary, currently **11 trades: 7 wins, 4 losses, +10R**. As the probability lesson explained, that is a small sample that proves little yet — a 64% win rate will not be the long-run figure, and the diary's value grows as trades accumulate. You can follow it on the [[link:/results|results page]].
 
 Put together, the honest summary is: a simple mechanical strategy with a positive-expectancy backtest over a reasonable sample, stated limitations, and a young live record. That is a basis for careful demo testing at small risk — not a promise. If you study it, test it exactly as written, including the no-trade days and the cutoff, and let your own records argue with the figures above. That argument, conducted honestly over a hundred trades or more, is how you come to know your edge before you trade.`,
         },

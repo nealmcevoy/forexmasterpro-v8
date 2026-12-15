@@ -283,7 +283,7 @@ Boredom is also information. When the urge for excitement appears, it is worth a
           heading: 'Small samples lie to you',
           body: `Patience is hardest when results are poor, and poor results over a handful of trades feel far more meaningful than they are. Five losses in a row feels like proof a strategy is broken. In Stage 3 you saw the maths: at a 44% win rate, five losses in a row starting at any given trade has a probability of about 5.5%, and across a few hundred trades such runs are expected several times. They are not a verdict. They are weather.
 
-The same applies in the other direction. A run of wins does not prove you have cracked the market, and it is a dangerous moment to increase size. Our own live diary, shared after the fact, currently stands at 10 trades — far too small a sample to prove anything, and we say so whenever we mention it. Hold your own results to the same standard.
+The same applies in the other direction. A run of wins does not prove you have cracked the market, and it is a dangerous moment to increase size. Our own live diary, shared after the fact, currently stands at 11 trades — far too small a sample to prove anything, and we say so whenever we mention it. Hold your own results to the same standard.
 
 So set your review points in advance: for example, assess your execution weekly, but only assess the strategy's results after a meaningful number of trades, such as 50 to 100, taken exactly as planned. Between review points, your job is simply to execute and record. Patience, in the end, is not a personality trait some traders are born with. It is what happens when the rules, the routine and the review schedule leave impatience with nothing useful to do.`,
         },
@@ -655,7 +655,7 @@ Checking takes ten minutes. Recovering money sent to a fake firm is usually impo
         },
         {
           heading: 'Our stance: education, not signals',
-          body: `ForexMasterProFX is built on the opposite approach to the red flags above, and it is worth stating plainly. We teach one mechanical strategy, show a backtest with its losing months included, and share a live diary after the fact — currently a small sample of 10 trades, which we label as such. We do not sell signals, we do not tell you what to trade today, we do not promise returns, and we repeat, because it is true, that most retail traders lose money and that you may lose yours.
+          body: `ForexMasterProFX is built on the opposite approach to the red flags above, and it is worth stating plainly. We teach one mechanical strategy, show a backtest with its losing months included, and share a live diary after the fact — currently a small sample of 11 trades, which we label as such. We do not sell signals, we do not tell you what to trade today, we do not promise returns, and we repeat, because it is true, that most retail traders lose money and that you may lose yours.
 
 That stance is not just ethics; it is practical. A method you understand can be backtested, journalled, measured and improved by you. A signal you rent cannot. If you take one protective habit from this lesson, make it this: whenever anyone offers you trading profits, ask what verifiable record supports the claim, what the risks and costs are, and why they need your money or your urgency. Honest answers to those questions are the beginning of due diligence. Evasive ones are your answer too.`,
         },
@@ -719,7 +719,7 @@ The structure is deliberately simple:
 4. **Weekly review.** Twenty to thirty minutes: totals in R, plan adherence percentage, rule breaks and their triggers, one improvement for the coming week. No strategy changes mid-challenge unless something is genuinely broken; you are testing execution, not redesigning weekly.
 5. **End-of-challenge review.** On day thirty, calculate the metrics from the measuring-performance lesson: trades taken, win rate, average win and loss, expectancy, maximum drawdown, and adherence. Then read your journal from the start. The story it tells about your behaviour matters as much as the numbers.
 
-Thirty days will typically produce somewhere around ten to twenty trades on a one-trade-a-day approach, plus a healthy number of no-trade days. That is far too small a sample to prove a strategy has an edge — remember, our own shared diary of 10 trades proves nothing by itself either. The challenge is not really testing the strategy. It is testing *you*.`,
+Thirty days will typically produce somewhere around ten to twenty trades on a one-trade-a-day approach, plus a healthy number of no-trade days. That is far too small a sample to prove a strategy has an edge — remember, our own shared diary of 11 trades proves nothing by itself either. The challenge is not really testing the strategy. It is testing *you*.`,
         },
         {
           heading: 'Success means discipline, not profit',
